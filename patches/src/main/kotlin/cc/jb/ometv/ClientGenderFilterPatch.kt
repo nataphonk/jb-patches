@@ -5,6 +5,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.*
 import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 
 private object MainCreate : Fingerprint(
     definingClass = "Lcom/omegle/tv/VideoChatActivity;", name = "onCreate",
@@ -45,7 +48,9 @@ val clientGenderFilterPatch = patch(
         val genderField = instructions.indices.filter {
             (instructions[it] as? ReferenceInstruction)?.reference?.toString() == "Lob0;->b:I"
         }.single()
-        check(instructions[genderField].toString().isNotEmpty())
+        val fieldWrite = instructions[genderField] as TwoRegisterInstruction
+        check(fieldWrite.registerA == 3 && fieldWrite.registerB == 2)
+        check((instructions[genderField - 2] as FiveRegisterInstruction).registerC == 8)
         check(match.implementation!!.registerCount >= 9)
         // This exact build stores getGender() in v3 and the session in v1.
         check((instructions[genderField - 2] as ReferenceInstruction).reference.toString() ==
@@ -81,10 +86,13 @@ val clientGenderFilterPatch = patch(
         """)
         val column = SettingsColumn.method
         val row = "Lc53;->e(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;ZLdn2;IILj94;Lix0;II)V"
-        val firstRow = column.implementation!!.instructions.indexOfFirst {
+        val rowInstructions = column.implementation!!.instructions.toList()
+        val firstRow = rowInstructions.indexOfFirst {
             (it as? ReferenceInstruction)?.reference?.toString() == row
         }
         check(firstRow >= 0 && column.implementation!!.registerCount >= 18)
+        val rowRange = rowInstructions[firstRow] as RegisterRangeInstruction
+        check(rowRange.startRegister == 7 && rowRange.registerCount == 11)
         column.addInstructions(firstRow + 1, """
             const-string v7, "Client-side filters"
             const/4 v8, 0x0
