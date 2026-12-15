@@ -23,11 +23,11 @@ See [implementation and validation](docs/ometv-client-filter.md). Only the exact
 ## Patches
 
 <!-- PATCHES_START -->
-> **[v1.0.1](https://github.com/nataphonk/jb-patches/releases/tag/v1.0.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1 patch** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v2.0.0](https://github.com/nataphonk/jb-patches/releases/tag/v2.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1 patch** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Azar**](PATCHES.md#azar-comazarliveandroid) | 1 | `7.16.0` | [`com.azarlive.android`](https://play.google.com/store/apps/details?id=com.azarlive.android) |
+| 1 | [**OmeTV**](PATCHES.md#ometv-omegletv) | 1 | `605120` | [`omegle.tv`](https://play.google.com/store/apps/details?id=omegle.tv) |
 <!-- PATCHES_END -->
 
 ## Development
