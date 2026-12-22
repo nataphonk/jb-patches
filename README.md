@@ -14,6 +14,8 @@ Add https://github.com/nataphonk/jb-patches in Morphe Manager, then select **Cli
 
 Open OmeTV Settings and select **Client-side filters**, below Language. Choose All, Female or Male and optionally enable skip toasts. Female is the initial default. This uses reported metadata and the ordinary Next action; it cannot guarantee gender, shorten server matchmaking delays, or provide a server-side filter. Unknown gender stops matching when a filter is enabled. All accepts unknown metadata too.
 
+On devices without Google Play services, also select **GmsCore support** (disabled by default) to use [MicroG-RE](https://github.com/MorpheApp/MicroG-RE) (`app.revanced.android.gms`), including Google sign-in. The package name is kept, so it replaces the stock app instead of installing alongside it. Do not use it with real Google Play services.
+
 Root mount installs must allow module mounts for `omegle.tv` in KernelSU's per-app profile. Root permission for the app is unnecessary. Enabling module unmounting makes it run the stock APK.
 
 Azar patches have been removed from this bundle. Existing patched installations are not automatically restored by a bundle update. APKs, app data and signing keys are not distributed here.
